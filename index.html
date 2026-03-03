@@ -1,45 +1,153 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Partee Racing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,800;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partee Racing LLC</title>
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
-  <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+  <div id="videoOverlay" aria-hidden="false">
+    <video id="splashVideo" autoplay muted playsinline>
+      <source src="media/splash-desktop.mp4" type="video/mp4" media="(min-width: 768px)">
+      <source src="media/splash-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+      Your browser does not support the video tag.
+    </video>
+    <button id="enterButton" type="button">Enter Site</button>
+  </div>
 
-  <header class="site-header">
-    <p class="eyebrow">Partee Racing</p>
-    <h1>Built for Speed. Tuned for Story.</h1>
-    <p class="subtitle">A local starter site for race updates, team highlights, and event schedules.</p>
-    <a class="cta" href="#next-steps">Start Building</a>
+  <header class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-head">
+      <a class="hero-logo-link" href="#home" aria-label="Partee Racing Home">
+        <img class="hero-logo" src="media/logo.png" alt="Partee Racing LLC">
+      </a>
+      <nav class="hero-nav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#store">Store</a>
+        <a href="#blog">Blog</a>
+        <a href="#portal">Portal</a>
+        <a href="#team">Our Team</a>
+        <a href="#contact">Contact</a>
+        <a href="#member">My Account</a>
+      </nav>
+      <div class="hero-cart" id="cart" aria-label="Shopping cart">
+        <span class="cart-icon" aria-hidden="true">o</span>
+        <span class="cart-total">$0.00</span>
+        <span class="cart-count" aria-hidden="true">0</span>
+      </div>
+    </div>
+
+    <div class="hero-links" aria-label="Section links" role="tablist">
+      <button type="button" class="hero-link active" data-tab="what-is" aria-controls="what-is" aria-selected="true">What Is<br>Partee Racing?</button>
+      <button type="button" class="hero-link" data-tab="what-does" aria-controls="what-does" aria-selected="false">What Does<br>Partee Racing Do?</button>
+      <button type="button" class="hero-link" data-tab="different" aria-controls="different" aria-selected="false">What Makes Partee<br>Racing Different?</button>
+    </div>
+    <div class="hero-copy-wrap">
+      <article class="hero-copy active" id="what-is" role="tabpanel">
+        <p>Originally a small engine shop established at Virginia International Raceway in 2016 as the passion project of Peter Partee, a former Big Law attorney and well-known E39 M5 enthusiast, Partee Racing is now a plenary motorsport facility with a complete machine shop with multiple CNC machining centers, a truly state of the art engine assembly room with HEPA air filtration, a Superflow engine dyno with the latest electronics and Motec controls, a Dynojet 424XLC with eddy current control, seven Rotary 10k lifts, and on-site carbon fiber and billet part production.</p>
+      </article>
+      <article class="hero-copy" id="what-does" role="tabpanel" hidden>
+        <ul>
+          <li>BMW performance and race engine building, focusing on but not limited to the S62, S65, S85 and S54 engines</li>
+          <li>Engine removal and installation</li>
+          <li>Whole car renovation/restoration, specializing in the E39 M5, E46 M3, E60 M5, and E9X M3</li>
+          <li>On site engine and dyno tuning, and remote dyno tuning by our in-house tuner</li>
+          <li>Custom carbon fiber and billet part manufacturing for the car models in which we specialize</li>
+          <li>Dry ice blasting</li>
+          <li>Custom suspension installation, specializing in Motion Control Suspension components</li>
+        </ul>
+        <p class="hero-note">We do NOT do general service work. Although very profitable, general service work would distract from the team's ability to focus on our principal business lines.</p>
+      </article>
+      <article class="hero-copy" id="different" role="tabpanel" hidden>
+        <p>Partee Racing's focus is on realizing customers' visions for their cars, as if the cars were Peter Partee's personal car. The goal is the customer's satisfaction, and no car rolls out the door unless Peter himself approves the work.</p>
+        <p>Customers are not dollar signs and mere opportunities for profit, but friendships to be forged and partnerships to be formed. Our facility is open for visits from customers, potential customers, and interested enthusiasts alike.</p>
+      </article>
+    </div>
   </header>
 
-  <main>
-    <section class="cards" id="next-steps">
-      <article class="card">
-        <h2>Race Schedule</h2>
-        <p>List upcoming events, classes, and track locations in one place.</p>
-      </article>
-      <article class="card">
-        <h2>Team Feed</h2>
-        <p>Post photos, tuning notes, and race-day highlights after each run.</p>
-      </article>
-      <article class="card">
-        <h2>Sponsor Wall</h2>
-        <p>Showcase partner logos and links with a dedicated support section.</p>
-      </article>
-    </section>
-  </main>
+  <span id="portal" class="section-anchor" aria-hidden="true"></span>
+
+  <section class="intro-band" id="team">
+    <div class="intro-video-wrap">
+      <video class="intro-video" src="media/intro.mp4#t=6" controls preload="metadata"></video>
+    </div>
+    <div class="intro-copy">
+      <h2>INTRODUCTION TO PARTEE RACING</h2>
+      <p>A few words from the company's Founder, CEO, and Head of Engine Design and Assembly</p>
+    </div>
+  </section>
+
+  <section class="feature-grid" id="store">
+    <article class="feature feature-store">
+      <div class="feature-content">
+        <h3>THE STORE</h3>
+        <p>ENGINES, CARBON FIBER, SOFTWARE, AND MORE</p>
+      </div>
+    </article>
+    <article class="feature feature-blog" id="blog">
+      <div class="feature-content">
+        <h3>THE BLOG</h3>
+        <p>PARTEE RACING EXPERTS SHARE ROBUST INFORMATION WITH THE COMMUNITY</p>
+      </div>
+    </article>
+    <article class="feature feature-forum">
+      <div class="feature-content">
+        <h3>THE FORUM</h3>
+        <p>SHARE THOUGHTS, QUESTIONS, AND TECHNICAL SUPPORT</p>
+      </div>
+    </article>
+  </section>
 
   <footer class="site-footer">
-    <p><span id="year"></span> Partee Racing. Local build ready.</p>
+    <div class="footer-grid">
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#store">The Store</a></li>
+          <li><a href="#blog">The Blog</a></li>
+          <li><a href="#different">The Forum</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#member" id="member">Member Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Core Policy</a></li>
+          <li><a href="#">Warranties</a></li>
+          <li><a href="#">Payments &amp; Shipping</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+          <li><a href="#">For Racing Purposes Only</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us On</h4>
+        <ul>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a></li>
+          <li><a href="https://www.youtube.com" target="_blank" rel="noreferrer">YouTube</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://www.m5board.com" target="_blank" rel="noreferrer">M5Board</a></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h4>Location</h4>
+        <p>560 Memorial Drive</p>
+        <p>Danville, Virginia 24541</p>
+        <p>434-478-1169</p>
+      </div>
+    </div>
+    <p class="copyright">(c) <span id="year"></span> Partee Racing LLC.</p>
   </footer>
+
+  <a href="#home" class="scroll-top" aria-label="Scroll to top">^</a>
 
   <script src="script.js"></script>
 </body>
